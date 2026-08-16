@@ -1,0 +1,15 @@
+services:
+  turnoclaro:
+    build: .
+    image: geangonzalez/turnoclaro:1.0.0
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: "cambia-esta-clave-en-produccion"
+      DATABASE_PATH: "/data/turnoclaro.sqlite3"
+      COOKIE_SECURE: "0"
+    volumes:
+      - turnoclaro_data:/data
+    restart: unless-stopped
+volumes:
+  turnoclaro_data:
