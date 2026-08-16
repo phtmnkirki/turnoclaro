@@ -55,7 +55,7 @@ def init_db():
         """)
         demo = db().execute("SELECT id FROM users WHERE email = ?", ("demo@turnoclaro.local",)).fetchone()
         if not demo:
-            db().execute("INSERT INTO users(email, password_hash, created_at) VALUES (?, ?, ?)",
+            db().execute("INSERT OR IGNORE INTO users(email, password_hash, created_at) VALUES (?, ?, ?)",
                          ("demo@turnoclaro.local", ph.hash("TurnoClaro#2026"), datetime.now(timezone.utc).isoformat()))
             db().commit()
 
